@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GRILL & GLORY</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ccircle cx='32' cy='32' r='30' fill='%23ffc928' stroke='%23172018' stroke-width='4'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-size='38' font-family='Impact' fill='%23172018'%3EG%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="grain"></div>
+  <main class="game-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">G</div>
+        <div>
+          <span class="eyebrow">BURGER EMPIRE</span>
+          <h1>GRILL <i>&</i> GLORY</h1>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="soundBtn" class="icon-btn" title="Toggle sound" aria-label="Toggle sound">
+          <span id="soundIcon">♪</span>
+        </button>
+        <button id="resetBtn" class="icon-btn" title="Reset progress" aria-label="Reset progress">↻</button>
+      </div>
+    </header>
+
+    <section class="game-grid">
+      <aside class="left-panel panel">
+        <div class="counter-block">
+          <span class="eyebrow">TOTAL CHEESEBURGERS</span>
+          <strong id="burgerCount">0</strong>
+          <div class="rate-row"><span id="perSecond">0</span> per second</div>
+          <div class="how-to-play">TAP THE BURGER · BUILD YOUR KITCHEN · GET RICH</div>
+        </div>
+
+        <button id="burgerBtn" class="burger-button" aria-label="Grill a cheeseburger">
+          <div class="burger-shadow"></div>
+          <span id="upgradeSplash" class="upgrade-splash" aria-live="polite"></span>
+          <div class="burger" id="burger">
+            <div class="bun top"></div>
+            <div class="sesame s1"></div><div class="sesame s2"></div>
+            <div class="sesame s3"></div><div class="sesame s4"></div>
+            <div class="sauce"></div>
+            <div class="cheese"></div>
+            <div class="patty"></div>
+            <div class="lettuce"></div>
+            <div class="bun bottom"></div>
+          </div>
+          <span class="click-value" id="clickValue">+1</span>
+        </button>
+
+        <button id="goldenBtn" class="golden-btn" hidden>
+          <span>★</span>
+          <div><strong>GOLDEN CHEESE</strong><small>Tap for a 30s boost!</small></div>
+        </button>
+
+        <div class="boost-bar">
+          <span id="boostLabel">BOOST</span>
+          <div class="boost-track"><div id="boostFill"></div></div>
+        </div>
+      </aside>
+
+      <section class="center-panel panel">
+        <div class="panel-heading">
+          <div>
+            <span class="eyebrow">TODAY'S FRONT</span>
+            <h2>Kitchen Queue</h2>
+          </div>
+          <div class="heat" title="Kitchen heat">
+            <span>FIRE</span><div id="heatPips"><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-top">
+            <span id="missionName">THE DAILY RUSH</span>
+            <strong id="missionReward">+500 B</strong>
+          </div>
+          <div class="mission-progress"><div id="missionFill"></div></div>
+          <div class="mission-bottom"><span id="missionText">Serve 100 burgers</span><b id="missionValue">0 / 100</b></div>
+        </div>
+
+        <div class="stats-row">
+          <article><span>THIS RUN</span><strong id="runCount">0</strong></article>
+          <article><span>BEST COMBO</span><strong id="bestCombo">0×</strong></article>
+          <article><span>LEVEL</span><strong id="level">1</strong></article>
+        </div>
+
+        <div class="prestige-card">
+          <div>
+            <span class="eyebrow">CROWN STATUS</span>
+            <strong id="crownCount">0 Crowns</strong>
+          </div>
+          <button id="prestigeBtn" disabled>REIGNITE <small id="prestigeNeed">Need 50K</small></button>
+        </div>
+
+        <div class="feed">
+          <div class="feed-title">SERVICE FEED</div>
+          <div id="feedList" aria-live="polite"></div>
+        </div>
+      </section>
+
+      <aside class="right-panel panel">
+        <div class="panel-heading shop-heading">
+          <div><span class="eyebrow">EXPAND THE</span><h2>Burger Emporium</h2></div>
+          <div class="shop-mark">SHOP</div>
+        </div>
+        <div id="shop" class="shop"></div>
+      </aside>
+    </section>
+  </main>
+
+  <div id="toast" class="toast"></div>
+  <div id="particles"></div>
+  <script src="game.js"></script>
+</body>
+</html>

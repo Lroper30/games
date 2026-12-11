@@ -84,7 +84,7 @@ button { font-family: inherit; color: inherit; }
 .how-to-play { margin-top:10px;font-family:Arial,sans-serif;font-size:9px;font-weight:900;letter-spacing:1px;opacity:.65 }
 
 .burger-button {
-  position: relative; width: 310px; height: 310px; border: 0; background: transparent;
+  position: relative; width: 310px; height: calc(310px + var(--crown-height, 0px)); border: 0; background: transparent;
   cursor: pointer; margin: 0 auto; user-select: none; -webkit-tap-highlight-color: transparent;
 }
 .upgrade-splash {
@@ -101,10 +101,12 @@ button { font-family: inherit; color: inherit; }
   background: rgba(23,32,24,.17); left: 60px; bottom: 25px; filter: blur(6px);
 }
 .burger {
-  position: absolute; width: 260px; height: 210px; left: 25px; top: 48px;
-  filter: drop-shadow(0 14px 8px rgba(23,32,24,.15));
+  position: absolute; width: 260px; height: calc(210px + var(--crown-height, 0px)); left: 25px; top: 48px;
+  filter: drop-shadow(0 14px 8px rgba(23,32,24,.15)) hue-rotate(var(--crown-hue, 0deg));
   transition: transform .08s cubic-bezier(.2,.9,.3,1);
 }
+.burger.rebirth-glow { animation:rebirthUpgrade .95s cubic-bezier(.2,.8,.2,1) }
+@keyframes rebirthUpgrade { 25% { transform:scale(1.2) rotate(-5deg);filter:drop-shadow(0 0 20px #ffc928) } 60% { transform:scale(.94) rotate(4deg) } }
 .burger-button:active .burger { transform: scale(.92) rotate(-2deg); }
 .bun { position: absolute; left: 18px; width: 224px; z-index: 7; }
 .bun.top {
@@ -127,8 +129,10 @@ button { font-family: inherit; color: inherit; }
   border-bottom: 2px solid #c69716;
 }
 .patty { position:absolute; width:220px;height:48px;border-radius:16px;background:#6b321f;left:20px;top:103px;z-index:4;border:3px solid #442015; }
+.rebirth-patty { position:absolute;left:23px;width:214px;height:17px;border-radius:9px;background:linear-gradient(#884329,#542719);border:2px solid #442015;z-index:5; }
+.rebirth-cheese { position:absolute;left:28px;width:204px;height:9px;background:var(--yellow);clip-path:polygon(0 0,100% 0,96% 60%,86% 100%,74% 60%,62% 100%,50% 60%,38% 100%,24% 60%,12% 100%,5% 60%);z-index:6; }
 .lettuce {
-  position:absolute;width:220px;height:25px;left:20px;top:145px;z-index:3;
+  position:absolute;width:220px;height:25px;left:20px;top:calc(145px + var(--crown-height, 0px));z-index:3;
   background:#79a84f;clip-path:polygon(0 20%,8% 55%,17% 15%,27% 70%,38% 20%,49% 65%,61% 10%,72% 68%,83% 18%,94% 60%,100% 25%,100% 100%,0 100%);
 }
 .click-value {
